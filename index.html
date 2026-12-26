@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081322">
+<meta name="description" content="JARVIS personal AI assistant for Android">
+<link rel="manifest" href="manifest.json">
+<title>JARVIS • Personal AI</title>
+<style>
+:root{--bg:#07111f;--panel:#101e31;--panel2:#172a42;--line:#29415e;--cyan:#43d7ff;--mint:#5be6bd;--txt:#eaf6ff;--muted:#9ab0c7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#12334a 0,transparent 42%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app{max-width:1100px;margin:auto;min-height:100vh;padding:18px;display:flex;flex-direction:column;gap:15px}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 4px}
+.brand{display:flex;align-items:center;gap:12px}.orb{width:48px;height:48px;border:1px solid #3cc8f4;border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-size:25px;box-shadow:0 0 22px #28bce955,inset 0 0 18px #28bce922}
+h1{font-size:21px;letter-spacing:3px;margin:0}.sub{color:var(--muted);font-size:11px;letter-spacing:1.5px}
+.status{font-size:11px;color:var(--mint);border:1px solid #2a806f;border-radius:30px;padding:8px 12px;background:#0b302c88}
+.layout{display:grid;grid-template-columns:245px 1fr;gap:15px;flex:1;min-height:560px}
+aside,.main{background:#0d1a2bd9;border:1px solid var(--line);border-radius:20px;box-shadow:0 15px 45px #0003}
+aside{padding:18px;display:flex;flex-direction:column;gap:14px}
+.profile{padding:15px;border-radius:15px;background:linear-gradient(135deg,#12344b,#14223a);text-align:center}
+.avatar{width:66px;height:66px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--cyan);color:var(--cyan);font-size:30px;box-shadow:0 0 24px #43d7ff33}
+.profile strong{display:block;letter-spacing:2px}.profile small{color:var(--muted)}
+.section{font-size:10px;letter-spacing:2px;color:var(--muted);margin:6px 0}
+.quick{width:100%;text-align:left;padding:12px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--txt);font:inherit;cursor:pointer}
+.quick:hover{background:var(--panel2);border-color:var(--line)}
+.note{margin-top:auto;color:var(--muted);font-size:11px;line-height:1.5}
+.main{display:flex;flex-direction:column;overflow:hidden;min-height:560px}
+.mainhead{padding:19px 21px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mainhead h2{font-size:17px;margin:0}.mainhead span{font-size:11px;color:var(--muted)}
+.chat{padding:20px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 260px)}
+.msg{max-width:86%;padding:13px 15px;border-radius:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{align-self:flex-start;background:#142940;border:1px solid #284b67;border-top-left-radius:4px}
+.user{align-self:flex-end;background:linear-gradient(135deg,#075d80,#124b70);border:1px solid #218bb1;border-top-right-radius:4px}
+.who{font-size:10px;letter-spacing:1.5px;color:var(--cyan);margin-bottom:5px;font-weight:700}.user .who{color:#a5edff}
+.composer{border-top:1px solid var(--line);padding:14px;display:flex;gap:9px;background:#0a1727}
+input{min-width:0;flex:1;background:#14263b;border:1px solid #2b4561;border-radius:12px;padding:14px;color:var(--txt);font:inherit;outline:none}
+input:focus{border-color:var(--cyan)}button{cursor:pointer}
+.send,.mic,.settings{border:0;border-radius:12px;padding:0 16px;color:white;font-weight:700;background:#087da4}
+.mic{background:#12634f;font-size:18px}.settings{background:#233b56;padding:10px}
+footer{font-size:10px;color:var(--muted);text-align:center;padding-bottom:4px}
+.modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:18px;z-index:5}.modal.show{display:grid}
+.dialog{width:min(500px,100%);background:#102036;border:1px solid var(--line);border-radius:18px;padding:20px}
+.dialog h3{margin-top:0}.dialog p{font-size:13px;color:var(--muted);line-height:1.5}
+.dialog input{width:100%;margin:8px 0 12px}.actions{display:flex;justify-content:flex-end;gap:8px}.actions button{padding:10px 14px;border:0;border-radius:10px;color:white;background:#087da4}
+a{color:var(--cyan)}
+@media(max-width:760px){.app{padding:10px}.layout{grid-template-columns:1fr;min-height:0}aside{display:none}.main{min-height:calc(100vh - 100px)}.chat{max-height:none}.status{font-size:9px;padding:7px}.brand h1{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="orb">✦</div><div><h1>J.A.R.V.I.S</h1><div class="sub">PERSONAL AI • TABLET EDITION</div></div></div>
+ <div class="status">● SYSTEM READY</div>
+</header>
+<div class="layout">
+<aside>
+ <div class="profile"><div class="avatar">✧</div><strong>JARVIS CORE</strong><small>Hindi + English assistant</small></div>
+ <div><div class="section">QUICK ACTIONS</div>
+ <button class="quick" data-cmd="time">◷ &nbsp; Current time</button>
+ <button class="quick" data-cmd="date">▦ &nbsp; Today's date</button>
+ <button class="quick" data-cmd="open youtube">▶ &nbsp; Open YouTube</button>
+ <button class="quick" data-cmd="open google">⌕ &nbsp; Open Google</button>
+ <button class="quick" data-cmd="help">⌘ &nbsp; Help & commands</button>
+ </div>
+ <div class="note">Offline mode: basic commands work without internet.<br><br>AI mode: add your Gemini API key in Settings. Free-tier limits may apply.</div>
+</aside>
+<section class="main">
+ <div class="mainhead"><div><h2>Assistant Console</h2><span>How can I help you today?</span></div><button class="settings" id="settingsBtn">⚙ Settings</button></div>
+ <div class="chat" id="chat" aria-live="polite"></div>
+ <div class="composer"><input id="prompt" placeholder="Type in Hindi or English..." autocomplete="off"><button class="mic" id="micBtn" title="Speak">🎙</button><button class="send" id="sendBtn">Send ➤</button></div>
+</section>
+</div>
+<footer>JARVIS PWA • Works best in Chrome on Android • Voice support depends on browser and device</footer>
+</div>
+<div class="modal" id="modal">
+ <div class="dialog"><h3>JARVIS Settings</h3>
+ <p>Optional: paste your Google AI Studio Gemini API key to enable online AI replies. Your key is stored only in this browser's local storage on this device. Do not share this app with the key embedded in it.</p>
+ <input id="apiKey" type="password" placeholder="Gemini API key (optional)">
+ <p><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Get a Gemini API key</a></p>
+ <div class="actions"><button id="clearKey" style="background:#71404a">Remove key</button><button id="closeSettings" style="background:#344d69">Cancel</button><button id="saveKey">Save</button></div>
+ </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const chat=$('chat');
+function addMsg(who,text){const box=document.createElement('div');box.className='msg '+(who==='YOU'?'user':'bot');const label=document.createElement('div');label.className='who';label.textContent=who;const body=document.createElement('div');body.textContent=text;box.append(label,body);chat.append(box);chat.scrollTop=chat.scrollHeight}
+addMsg('JARVIS','Namaste! Main aapka tablet assistant hoon. Hindi ya English mein baat karein. Settings mein API key add karne par online AI replies enable ho jayenge.');
+const getKey=()=>localStorage.getItem('jarvis_gemini_key')||'';
+async function askAI(prompt){
+ const key=getKey();if(!key)return 'Online AI abhi setup nahi hai. Settings ⚙ mein Gemini API key add karein. Basic commands jaise time, date, YouTube aur Google offline/basic mode mein chalenge.';
+ const model='gemini-2.5-flash';
+ const url=`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+ try{
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({system_instruction:{parts:[{text:'You are JARVIS, a helpful personal assistant. Understand Hindi and English. Reply in the same language as the user. Be concise and friendly. You cannot directly control Android system settings or launch arbitrary installed apps.'}]},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.7,maxOutputTokens:700}})});
+  const data=await r.json();if(!r.ok)throw new Error(data.error?.message||('HTTP '+r.status));
+  return data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'AI ne koi text response nahi diya.';
+ }catch(e){return 'AI connection error: '+e.message+'. API key, internet aur free-tier quota check karein.'}
+}
+function basicCommand(text){
+ const c=text.toLowerCase().trim();
+ if(['help','commands','madad','help me'].includes(c))return 'Try: time, date, open YouTube, open Google, search <words>. Other questions need the optional online AI connection.';
+ if(['time','samay','time batao'].includes(c))return 'Current time: '+new Date().toLocaleTimeString();
+ if(['date','tareekh','aaj ki date'].includes(c))return 'Today: '+new Date().toLocaleDateString();
+ if(['open youtube','youtube kholo','youtube'].includes(c)){window.open('https://m.youtube.com','_blank','noopener');return 'YouTube khol raha hoon.'}
+ if(['open google','google kholo','google'].includes(c)){window.open('https://www.google.com','_blank','noopener');return 'Google khol raha hoon.'}
+ if(c.startsWith('search ')){const q=text.slice(7).trim();if(q){window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener');return 'Google par search khol raha hoon: '+q}}
+ return null;
+}
+async function send(text){const q=(text??$('prompt').value).trim();if(!q)return;$('prompt').value='';addMsg('YOU',q);const local=basicCommand(q);if(local){addMsg('JARVIS',local);speak(local);return}addMsg('JARVIS','Thinking...');const answer=await askAI(q);const last=chat.lastElementChild;if(last&&last.textContent.includes('Thinking...'))last.remove();addMsg('JARVIS',answer);speak(answer)}
+$('sendBtn').addEventListener('click',()=>send());$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.cmd)));
+function speak(text){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=/[\u0900-\u097F]/.test(text)?'hi-IN':'en-IN';window.speechSynthesis.speak(u)}
+$('micBtn').addEventListener('click',()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){addMsg('JARVIS','Is browser mein voice recognition supported nahi hai. Chrome update karein ya typing use karein.');return}
+ const rec=new SR();rec.lang='hi-IN';rec.interimResults=false;rec.maxAlternatives=1;
+ $('micBtn').textContent='…';rec.onresult=e=>send(e.results[0][0].transcript);
+ rec.onerror=()=>addMsg('JARVIS','Mic input nahi mila. Microphone permission check karein.');
+ rec.onend=()=>$('micBtn').textContent='🎙';rec.start();
+});
+$('settingsBtn').onclick=()=>{$('apiKey').value=getKey();$('modal').classList.add('show')};
+$('closeSettings').onclick=()=>$('modal').classList.remove('show');
+$('saveKey').onclick=()=>{const k=$('apiKey').value.trim();if(k)localStorage.setItem('jarvis_gemini_key',k);else localStorage.removeItem('jarvis_gemini_key');$('modal').classList.remove('show');addMsg('JARVIS',k?'API key saved in this browser. Online AI is ready to test.':'No API key saved. Basic mode remains available.')};
+$('clearKey').onclick=()=>{$('apiKey').value='';localStorage.removeItem('jarvis_gemini_key');$('modal').classList.remove('show');addMsg('JARVIS','API key removed from this browser.')};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
